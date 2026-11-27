@@ -19,6 +19,13 @@ WORD = "Ghosted"
 OUTPUT_DIR = "/output"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
 
+# The gate only accepts UTF-8 text of 1 to 20 characters that is not
+# only white space, and the entry must be exactly one word. Refuse to
+# write anything that breaks those rules instead of shipping it.
+assert WORD and len(WORD) <= 20 and len(WORD.split()) == 1, (
+    "entry must be exactly one word of 1 to 20 characters"
+)
+
 
 def main() -> None:
     # The grader collects the output as another user, so the file must
